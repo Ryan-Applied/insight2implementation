@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "description": "Markers and entity patterns for entity_weighting. Extend per domain. Regex is Python re syntax. Marker strings are matched case-insensitive as substrings.",
+  "entity_patterns": [
+    {"kind": "cve", "pattern": "\\bCVE-\\d{4}-\\d{4,7}\\b", "flags": "IGNORECASE"},
+    {"kind": "mitre_technique", "pattern": "\\bT\\d{4}(?:\\.\\d{3})?\\b"},
+    {"kind": "ip_v4", "pattern": "\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b"},
+    {"kind": "hash_sha256", "pattern": "\\b[a-f0-9]{64}\\b", "flags": "IGNORECASE"},
+    {"kind": "hash_sha1", "pattern": "\\b[a-f0-9]{40}\\b", "flags": "IGNORECASE"},
+    {"kind": "hash_md5", "pattern": "\\b[a-f0-9]{32}\\b", "flags": "IGNORECASE"},
+    {"kind": "aws_arn", "pattern": "\\barn:aws:[\\w\\-]+:[\\w\\-]*:\\d{0,12}:[\\w\\-/:.*]+"},
+    {"kind": "aws_account", "pattern": "\\b\\d{12}\\b"},
+    {"kind": "jira_key", "pattern": "\\b[A-Z]{2,8}-\\d{1,6}\\b"},
+    {"kind": "url", "pattern": "https?://[^\\s<>\"']+"},
+    {"kind": "file_path", "pattern": "(?:/[\\w.\\-]+){2,}"},
+    {"kind": "domain", "pattern": "\\b(?:[a-z0-9\\-]+\\.)+[a-z]{2,}\\b", "flags": "IGNORECASE"}
+  ],
+  "decision_markers": {
+    "en": [
+      "hypothesis", "result", "conclusion", "failed", "succeeded",
+      "blocker", "root cause", "invariant", "constraint", "assumption",
+      "contradiction", "pivot", "decision", "confirmed", "falsified",
+      "rejected", "approved"
+    ]
+  },
+  "ephemeral_markers": {
+    "en": [
+      "thinking", "let me", "i will", "trying", "attempting",
+      "perhaps", "maybe", "not sure", "i guess", "probably"
+    ]
+  },
+  "weights": {
+    "entity_rarity": 1.0,
+    "decision_density": 1.2,
+    "kind_prior": 0.8,
+    "recency": 0.6,
+    "centrality": 1.0
+  },
+  "kind_priors": {
+    "decision": 1.0,
+    "hypothesis": 0.9,
+    "artifact": 0.8,
+    "signal": 0.7,
+    "observation": 0.6,
+    "note": 0.3
+  },
+  "recency_half_life_hours": 24.0,
+  "pagerank": {
+    "damping": 0.85,
+    "iterations": 30,
+    "tolerance": 1e-06
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BlackboardEntry",
+  "description": "Canonical entry for any segment blackboard. One JSON object per line (JSONL).",
+  "type": "object",
+  "required": ["entry_id", "segment", "agent", "created_at", "kind", "content"],
+  "properties": {
+    "entry_id": {
+      "type": "string",
+      "pattern": "^[a-z_]+_[a-f0-9]{6,}$",
+      "description": "Stable ID. Convention: <kind>_<hex>."
+    },
+    "segment": {
+      "type": "string",
+      "enum": ["META", "PLANNING", "EXECUTION", "OBSERVATION", "LEARNING"]
+    },
+    "agent": {
+      "type": "string",
+      "description": "Emitting agent name. Enforced by segment write permissions."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["hypothesis", "observation", "decision", "artifact", "signal", "note"]
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The entry body. Keep decisions and hypotheses crisp; observations may be longer."
+    },
+    "refs": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Entry IDs this entry derives from. Cross-segment refs permitted."
+    },
+    "tags": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}
